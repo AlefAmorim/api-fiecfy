@@ -21,6 +21,7 @@ return new class extends Migration
             $table->boolean("is_explicit")->default(false);
             $table->integer("track_number")->default(1);
             $table->string("audio_path")->nullable();
+            $table->string("cover_image")->nullable();
 
             $table->timestamps();
             $table->softDeletes();

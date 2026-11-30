@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Album;
+use App\Models\Artist;
 use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -26,6 +27,8 @@ class SongResource extends JsonResource
             "audio_path" => $this->audio_path,
             "created_at" => $this->created_at,
             "album" => $this->whenLoaded("album", new AlbumResource(Album::findOrFail($this->album_id))),
+            "cover_image" => $this->cover_image,
+            "artist" => Artist::findOrFail(Album::findOrFail($this->album_id)->artist_id),
             "genre" => $this->whenLoaded("genre", new GenreResource(Genre::findOrFail($this->genre_id)))
         ];
     }

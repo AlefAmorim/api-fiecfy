@@ -32,7 +32,10 @@ class DatabaseSeeder extends Seeder
         Album::factory(20)->create();
         Song::factory(100)->create();
         Playlist::factory(20)
-            ->hasAttached(Song::inRandomOrder()->limit(3)->get(), [])
+            ->afterCreating(function (Playlist $playlist) {
+                $songs = Song::inRandomOrder()->limit(3)->get();
+                $playlist->songs()->attach($songs);
+            })
             ->create();
     }
 }
