@@ -45,6 +45,25 @@ class UserController extends Controller
         ], 201);
     }
 
+    public function update(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            "name" => "sometimes|string",
+            "email" => "sometimes|email",
+            "password" => "sometimes|string|min:8|regex:/([A-Z]){1,}([a-z]){1,}([\W_\-#]){1,}(\d){1,}/",
+        ]);
+
+
+        if ($validated["password"]) {
+            $validated["password"] = Hash::make($validated['password']);
+        }
+        $request->user()->update($validated);
+
+        return response()->json([
+            "message" => "Data change sucessfully."
+        ], 200);
+    }
+
     public function upload(Request $request): JsonResponse
     {
         $user = $request->user();

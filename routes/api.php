@@ -31,6 +31,7 @@ Route::prefix("auth")->group(function () {
 Route::middleware("auth:sanctum")->prefix("users")->group(function () {
     Route::post("/upload", [UserController::class, "upload"]);
     Route::post("/create-user", [UserController::class, "store"]);
+    Route::post("/update-user", [UserController::class, "update"]);
     Route::get("/show-users", [UserController::class, "index"]);
 });//->middleware("auth:sanctum");
 

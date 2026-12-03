@@ -25,7 +25,7 @@ class UsersRequest extends FormRequest
         return [
             "name" => "required",
             "email" => "required|email",
-            "password" => "required|min:8",
+            "password" => "required|string|min:8|regex:/([A-Z]){1,}([a-z]){1,}([\W_\-#]){1,}(\d){1,}/",
         ];
     }
 }

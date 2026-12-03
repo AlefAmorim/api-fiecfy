@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Playlist;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,7 +19,9 @@ class UserResource extends JsonResource
             "id" => $this->id,
             "name" => $this->name,
             "email" => $this->email,
-            "pic_url" => $this->pic_url
+            "pic_url" => $this->pic_url,
+            "created_at" => $this->created_at,
+            "quantity_playlists" => Playlist::with("users")->where("user_id", "=", $this->id)->count()
         ];
     }
 }
