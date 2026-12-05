@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\AuthRequest;
 use App\Mail\WelcomeMail;
+use App\Models\Playlist;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +19,14 @@ class AuthController extends Controller
     {
         $validated = $request->validated();
         $validated["password"] = Hash::make($validated["password"]);
+        $validated->pic_url = "/storage/defaults/default_profile_pic.png";
         $user = User::create($validated);
+        Playlist::create([
+            "name" => "Favorites",
+            "public" => false,
+            "picture_url" => "/storage/defaults/bg_default_playlist_favorites.jpg",
+            "user_id" => $user->id
+        ]);
         Mail::to($user, $user->name)->send(new WelcomeMail($user->name));
         return response()->json([
             "menssge" => "Register made successfully!",

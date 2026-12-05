@@ -1,4 +1,6 @@
 *
 !private/
 !public/
+!/public/defaults/
+!/public/defaults/*
 !.gitignore
