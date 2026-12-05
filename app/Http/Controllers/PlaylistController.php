@@ -53,6 +53,13 @@ class PlaylistController extends Controller
         ], 200);
     }
 
+    public function show(int $id)
+    {
+        $playlist = Playlist::findOrFail($id);
+
+        return response()->json($playlist->toResource(), 200);
+    }
+
     public function store(PlaylistRequest $request): JsonResponse
     {
         try {

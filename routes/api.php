@@ -67,6 +67,7 @@ Route::prefix('playlists')->group(function () {
     Route::middleware("auth:sanctum")->group(function () {
         Route::get('/list-playlists', [PlaylistController::class, 'index']);
         Route::get('/list-playlists-user', [PlaylistController::class, 'listPlaylistsUser']);
+        Route::get('/get-playlist/{id}', [PlaylistController::class, 'show']);
         Route::post('/create-playlist', [PlaylistController::class, 'store']);
         Route::post('/add-song-playlist/{id}', [PlaylistController::class, 'addSong']);
         Route::patch('/update-playlist/{id}', [PlaylistController::class, 'update']);
