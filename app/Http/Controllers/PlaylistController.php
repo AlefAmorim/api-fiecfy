@@ -44,7 +44,10 @@ class PlaylistController extends Controller
     {
         $limit = $request->query("limit");
         $page = $request->query("page");
-        $playlists = Playlist::with("songs")->where("public", "=", true);
+        $term = $request->query("term");
+        $playlists = Playlist::with("songs");
+        if($term) $playlists = $playlists->where("name", "like", "%" . $term . "%");
+        $playlists = $playlists->where("public", "=", true);
         $playlists = $limit ? $playlists->paginate(perPage: $limit, page: $page) : $playlists->get();
 
 
