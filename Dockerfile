@@ -1,5 +1,9 @@
 # Imagem do php
 FROM php:8.2
+
+# Abilidtando o pdo no PHP
+RUN docker-php-ext-install pdo pdo_mysql
+
 # Imagem do composer
 FROM composer:2.10
 
