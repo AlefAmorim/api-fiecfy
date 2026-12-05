@@ -6,7 +6,6 @@ use App\Actions\FileStorage;
 use App\Http\Requests\PlaylistRequest;
 use App\Models\Playlist;
 use Exception;
-use FaixaMusical;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

@@ -5,7 +5,7 @@
     O front-end da aplicação é feito em React + TailwindCSS
     A parte utilizada está localizada no api.php
 */
-
+/*
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\MusicaController;
@@ -129,3 +129,4 @@ Route::get("/artistas/{id}", [ArtistController::class, 'show']);
 // Rotas de Albums
 Route::get('/albuns', [AlbumController::class, 'index']);
 Route::get('/albuns/{id}', [AlbumController::class, 'show']); //Se o id não tiver as chaves, será interpretado como um endpoint
+*/

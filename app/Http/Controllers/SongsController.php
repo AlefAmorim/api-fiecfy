@@ -7,7 +7,6 @@ use App\Http\Requests\SongsRequest;
 use App\Models\Album;
 use App\Models\Song;
 use Exception;
-use FaixaMusical;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
