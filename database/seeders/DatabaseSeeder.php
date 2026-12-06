@@ -29,7 +29,8 @@ class DatabaseSeeder extends Seeder
         User::factory(20)->create();
         $this->call(GenreSeeder::class); // Chama um seeder específicando a classe do seeder
         Artist::factory(10)->create();
-        Song::factory()->create([
+        Album::factory(10)->create();
+        Song::create([
             "title" => "Royalty",
             "album_id" => 1,
             "genre_id" => 8,
