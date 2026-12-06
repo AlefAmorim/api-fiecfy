@@ -29,8 +29,17 @@ class DatabaseSeeder extends Seeder
         User::factory(20)->create();
         $this->call(GenreSeeder::class); // Chama um seeder específicando a classe do seeder
         Artist::factory(10)->create();
-        Album::factory(20)->create();
-        Song::factory(100)->create();
+        Song::factory()->create([
+            "title" => "Royalty",
+            "album_id" => 1,
+            "genre_id" => 8,
+            "duration_seconds" => 223,
+            "is_explicit" => false,
+            "track_number" => 1,
+            "audio_path" => "/storage/defaults/song/Egzod, Maestro Chives, Neoni - Royalty [NCS Release].mp3",
+            "cover_image" => "/storage/defaults/song/royalty.jpeg"
+        ]);
+        Song::factory(50)->create();
         Playlist::factory(20)
             ->afterCreating(function (Playlist $playlist) {
                 $songs = Song::inRandomOrder()->limit(3)->get();
