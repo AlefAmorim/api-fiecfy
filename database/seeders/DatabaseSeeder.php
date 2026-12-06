@@ -37,8 +37,8 @@ class DatabaseSeeder extends Seeder
             "duration_seconds" => 223,
             "is_explicit" => false,
             "track_number" => 1,
-            "audio_path" => "/storage/defaults/song/Egzod, Maestro Chives, Neoni - Royalty [NCS Release].mp3",
-            "cover_image" => "/storage/defaults/song/royalty.jpeg"
+            "audio_path" => asset("/defaults/song/Egzod, Maestro Chives, Neoni - Royalty [NCS Release].mp3"),
+            "cover_image" => asset("/defaults/song/royalty.jpeg")
         ]);
         Song::factory(50)->create();
         Playlist::factory(20)
