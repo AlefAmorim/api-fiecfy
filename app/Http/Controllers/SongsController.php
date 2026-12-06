@@ -29,7 +29,7 @@ class SongsController extends Controller
 
         $songs = Song::with("album");
 
-        if ($term) $songs = $songs->where("name", "like", "%" . $term . "%");
+        if ($term) $songs = $songs->where("title", "like", "%" . $term . "%");
         $songs = $limit ? $songs->paginate(perPage: $limit, page: $page) : $songs->get();
         return response()->json([
             $songs->toResourceCollection()

@@ -22,14 +22,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if($request->is("api/*")) {
                 return response()->json([
-                    "message" => "Recurso não encontrado."
+                    "error" => "Recurso não encontrado."
                 ], 404);
             }
         });
         $exceptions->render(function (InternalErrorException $ie, Request $request) {
             if($request->is("api/*")) {
                 return response()->json([
-                    "message" => "Erro interno no servidor."
+                    "error" => "Erro interno no servidor."
                 ], 500);
             }
         });
