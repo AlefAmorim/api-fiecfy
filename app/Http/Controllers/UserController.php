@@ -83,7 +83,7 @@ class UserController extends Controller
         }
 
         return response()->json([
-            "message" => "Send an image to upload!"
+            "error" => "Send an image to upload!"
         ], 400);
     }
 }
