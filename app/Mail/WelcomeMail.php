@@ -48,7 +48,7 @@ class WelcomeMail extends Mailable
             markdown: 'mail.welcomemail',
             with:[
                 "name" => $this->username,
-                "url" => env("APP_URL")
+                "url" => env("APP_FRONT_URL")
             ]
         );
     }

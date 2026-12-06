@@ -20,21 +20,32 @@ class AuthController extends Controller
 {
     public function register(AuthRequest $request): JsonResponse
     {
-        $validated = $request->validated();
-        $validated["password"] = Hash::make($validated["password"]);
-        $validated->pic_url = asset("/defaults/default_profile_pic.png");
-        $user = User::create($validated);
-        Playlist::create([
-            "name" => "Favorites",
-            "public" => false,
-            "picture_url" => asset("/defaults/bg_default_playlist_favorites.jpg"),
-            "user_id" => $user->id
-        ]);
-        Mail::to($user, $user->name)->send(new WelcomeMail($user->name));
-        return response()->json([
-            "menssge" => "Register made successfully!",
-            "data" => $user
-        ], 200);
+        try{
+            $validated = $request->validated();
+            $validated["password"] = Hash::make($validated["password"]);
+            $validated["pic_url"] = asset("/defaults/default_profile_pic.png");
+            $user = User::create($validated);
+            Playlist::create([
+                "name" => "Favorites",
+                "public" => false,
+                "picture_url" => asset("/defaults/bg_default_playlist_favorites.jpg"),
+                "user_id" => $user->id
+            ]);
+            Mail::to($user, $user->name)->send(new WelcomeMail($user->name));
+            return response()->json([
+                "message" => "Register made successfully!",
+                "data" => $user
+            ], 200);
+        } catch(Throwable $e) {
+            if($e->getCode() == "23000") {
+                return response()->json([
+                    "message" => "If this email is not yet registered, you will receive a email shortly.",
+                ], 400);
+            }
+            return response()->json([
+                "error" => "Internal server error!",
+            ], 500);
+        }
     }
 
     public function login(Request $request): JsonResponse
