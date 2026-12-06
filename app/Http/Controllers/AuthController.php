@@ -8,10 +8,13 @@ use Illuminate\Http\Request;
 use App\Http\Requests\AuthRequest;
 use App\Mail\WelcomeMail;
 use App\Models\Playlist;
+use Exception;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class AuthController extends Controller
 {
@@ -36,30 +39,41 @@ class AuthController extends Controller
 
     public function login(Request $request): JsonResponse
     {
-        $credentials = $request->validate([
-            "email" => "required|email",
-            "password" => "required|min:8"
-        ]); 
+        try {
 
-        if (!Auth::attempt($credentials)) {
-            return response()->json(['error' => "Email or password wrong!"], 400);
-        }
-
-        $user =  User::whereEmail($request['email'])->firstOrFail();
-
-        if (!$user) {
+            $credentials = $request->validate([
+                "email" => "required|email",
+                "password" => "required|min:8"
+            ]); 
+    
+            if (!Auth::attempt($credentials)) {
+                return response()->json(['error' => "Email or password wrong!"], 400);
+            }
+    
+            $user =  User::whereEmail($request['email'])->firstOrFail();
+    
+            if (!$user) {
+                throw new Exception("Not found");
+            }
+    
+            $token = $user->createToken('auth-token')->plainTextToken;
+    
+    
             return response()->json([
-                "error" => "Fail on login! Try again later."
-            ], 500);
+                'tkn' => $token,
+                'data' => $user
+            ]);
+        } catch(Throwable $e) {
+            if($e instanceof ValidationException) {
+                return response()->json([
+                    "error" => "Email or password wrong!"
+                ], 400);
+            }
+
+            return response()->json([
+                    "error" => "Fail on login! Try again later."
+                ], 500);
         }
-
-        $token = $user->createToken('auth-token')->plainTextToken;
-
-
-        return response()->json([
-            'tkn' => $token,
-            'data' => $user
-        ]);
     }
     public function me(Request $request)
     {
