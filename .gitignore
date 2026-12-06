@@ -19,6 +19,7 @@
 /storage/*.key
 /storage/pail
 !/storage/app/public/defaults/*
+!/storage/app/public/defaults/song/*
 /vendor
 Homestead.json
 Homestead.yaml

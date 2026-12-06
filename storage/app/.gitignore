@@ -3,4 +3,5 @@
 !public/
 !/public/defaults/
 !/public/defaults/*
+!/public/defaults/song/*
 !.gitignore
