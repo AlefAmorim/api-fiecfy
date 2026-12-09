@@ -1,0 +1,1987 @@
+{
+  "info": {
+    "name": "API fiecfy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Execute Cadastro e Login antes das rotas protegidas."
+  },
+  "item": [
+    {
+      "name": "Teste",
+      "item": [
+        {
+          "name": "Verifica se a API está no ar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Verifica se a API está no ar",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/test-api",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "test-api"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Cadastra um usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cadastra um usuário",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Teste\",\n  \"email\": \"teste@example.com\",\n  \"password\": \"Senha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Autentica e retorna o token (`tkn`)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Autentica e retorna o token (`tkn`)",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teste@example.com\",\n  \"password\": \"Senha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.tkn) pm.collectionVariables.set(\"token\", j.tkn);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dados do usuário autenticado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Dados do usuário autenticado",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Lista usuários",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista usuários",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/users/show-users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "show-users"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "term",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria um usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria um usuário",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Teste\",\n  \"email\": \"teste@example.com\",\n  \"password\": \"Senha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/create-user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "create-user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza o usuário autenticado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza o usuário autenticado",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Teste\",\n  \"email\": \"teste@example.com\",\n  \"password\": \"Senha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/update-user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "update-user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Envia a foto de perfil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Envia a foto de perfil",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profile_pic",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/users/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "upload"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gêneros",
+      "item": [
+        {
+          "name": "Lista gêneros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista gêneros",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/list-genres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "list-genres"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria um gênero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria um gênero",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "description",
+                  "type": "text",
+                  "value": "Gênero de teste"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/create-genre",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "create-genre"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza um gênero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza um gênero",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/update-genre/{{genre_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "update-genre",
+                "{{genre_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inativa um gênero (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inativa um gênero (soft delete)",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/inactivate-genre/{{genre_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "inactivate-genre",
+                "{{genre_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reativa um gênero",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reativa um gênero",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/activate-genre/{{genre_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "activate-genre",
+                "{{genre_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove um gênero definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Remove um gênero definitivamente",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/genres/delete-genre/{{genre_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "delete-genre",
+                "{{genre_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artistas",
+      "item": [
+        {
+          "name": "Lista artistas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista artistas",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/list-artists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "list-artists"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "term",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Busca um artista e seus álbuns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Busca um artista e seus álbuns",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/search-artist/{{artist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "search-artist",
+                "{{artist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria um artista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria um artista",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "genre_id",
+                  "type": "text",
+                  "value": "{{genre_id}}"
+                },
+                {
+                  "key": "profile_pic_url",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/create-artist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "create-artist"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza um artista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza um artista",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "genre_id",
+                  "type": "text",
+                  "value": "{{genre_id}}"
+                },
+                {
+                  "key": "profile_pic_url",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/update-artist/{{artist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "update-artist",
+                "{{artist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inativa um artista (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inativa um artista (soft delete)",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/inactivate-artist/{{artist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "inactivate-artist",
+                "{{artist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reativa um artista",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reativa um artista",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/activate-artist/{{artist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "activate-artist",
+                "{{artist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove um artista definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Remove um artista definitivamente",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/artists/delete-artist/{{artist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artists",
+                "delete-artist",
+                "{{artist_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Álbuns",
+      "item": [
+        {
+          "name": "Lista álbuns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista álbuns",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/list-albums",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "list-albums"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "term",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Busca um álbum e suas músicas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Busca um álbum e suas músicas",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/list-album/{{album_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "list-album",
+                "{{album_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria um álbum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria um álbum",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "artist_id",
+                  "type": "text",
+                  "value": "{{artist_id}}"
+                },
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Faixa Teste"
+                },
+                {
+                  "key": "release_year",
+                  "type": "text",
+                  "value": "2026"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/create-album",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "create-album"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza um álbum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza um álbum",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "artist_id",
+                  "type": "text",
+                  "value": "{{artist_id}}"
+                },
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Faixa Teste"
+                },
+                {
+                  "key": "release_year",
+                  "type": "text",
+                  "value": "2026"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/update-album/{{album_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "update-album",
+                "{{album_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inativa um álbum (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inativa um álbum (soft delete)",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/inactivate-album/{{album_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "inactivate-album",
+                "{{album_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reativa um álbum",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reativa um álbum",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/activate-album/{{album_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "activate-album",
+                "{{album_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove um álbum definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Remove um álbum definitivamente",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/albums/delete-album/{{album_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "albums",
+                "delete-album",
+                "{{album_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Músicas",
+      "item": [
+        {
+          "name": "Lista músicas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista músicas",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/list-songs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "list-songs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "term",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria uma música",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria uma música",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "album_id",
+                  "type": "text",
+                  "value": "{{album_id}}"
+                },
+                {
+                  "key": "genre_id",
+                  "type": "text",
+                  "value": "{{genre_id}}"
+                },
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Faixa Teste"
+                },
+                {
+                  "key": "duration_seconds",
+                  "type": "text",
+                  "value": "180"
+                },
+                {
+                  "key": "is_explicit",
+                  "type": "text",
+                  "value": "0"
+                },
+                {
+                  "key": "track_number",
+                  "type": "text",
+                  "value": "1"
+                },
+                {
+                  "key": "audio",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/create-song",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "create-song"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza uma música",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza uma música",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"album_id\": \"{{album_id}}\",\n  \"title\": \"Faixa Teste\",\n  \"is_explicit\": \"0\",\n  \"track_number\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/update-song/{{song_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "update-song",
+                "{{song_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inativa uma música (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inativa uma música (soft delete)",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/inactivate-song/{{song_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "inactivate-song",
+                "{{song_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reativa uma música",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reativa uma música",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/activate-song/{{song_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "activate-song",
+                "{{song_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove uma música definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Remove uma música definitivamente",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/songs/delete-song/{{song_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "songs",
+                "delete-song",
+                "{{song_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        {
+          "name": "Lista playlists públicas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista playlists públicas",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/list-public-playlists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "list-public-playlists"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "term",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista todas as playlists",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista todas as playlists",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/list-playlists",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "list-playlists"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista as playlists do usuário autenticado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Lista as playlists do usuário autenticado",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/list-playlists-user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "list-playlists-user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Busca uma playlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Busca uma playlist",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/get-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "get-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cria uma playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Cria uma playlist",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "user_id",
+                  "type": "text",
+                  "value": "{{user_id}}"
+                },
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "picture_url",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/create-playlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "create-playlist"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Adiciona uma música à playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Adiciona uma música à playlist",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"song_id\": \"{{song_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/add-song-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "add-song-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualiza uma playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Atualiza uma playlist",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "type": "text",
+                  "value": "Teste"
+                },
+                {
+                  "key": "public",
+                  "type": "text",
+                  "value": "1"
+                },
+                {
+                  "key": "picture_url",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/update-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "update-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inativa uma playlist (soft delete)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inativa uma playlist (soft delete)",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/inactivate-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "inactivate-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reativa uma playlist",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reativa uma playlist",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/activate-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "activate-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove uma playlist definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Remove uma playlist definitivamente",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/playlists/delete-playlist/{{playlist_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playlists",
+                "delete-playlist",
+                "{{playlist_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tokens de teste (somente desenvolvimento)",
+      "item": [
+        {
+          "name": "Gera token do usuário 1 (todas as habilidades)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Gera token do usuário 1 (todas as habilidades)",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/generate-token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "generate-token"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gera token do usuário 1 (habilidade user)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Gera token do usuário 1 (habilidade user)",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/generate-token-user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "generate-token-user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gera token do usuário 1 (habilidade admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Gera token do usuário 1 (habilidade admin)",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/generate-token-admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "generate-token-admin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "genre_id",
+      "value": "1"
+    },
+    {
+      "key": "artist_id",
+      "value": "1"
+    },
+    {
+      "key": "album_id",
+      "value": "1"
+    },
+    {
+      "key": "song_id",
+      "value": "1"
+    },
+    {
+      "key": "playlist_id",
+      "value": "1"
+    }
+  ]
+}
